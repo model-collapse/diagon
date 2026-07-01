@@ -185,3 +185,5 @@ Apache License 2.0 — See [LICENSE](LICENSE).
 ## Acknowledgments
 
 Built upon Apache Lucene (inverted index design), ClickHouse (columnar storage), and the SINDI paper (SIMD acceleration).
+
+This project uses OpenHands for automated development.
