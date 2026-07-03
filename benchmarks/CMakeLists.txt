@@ -113,6 +113,18 @@ target_include_directories(ReutersBenchmark PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}
 )
 
+# ==================== Diagon Correctness Validator ====================
+
+add_executable(DiagonCorrectnessValidator DiagonCorrectnessValidator.cpp)
+target_link_libraries(DiagonCorrectnessValidator PRIVATE diagon_core)
+if(TARGET ICU::uc AND TARGET ICU::i18n)
+    target_link_libraries(DiagonCorrectnessValidator PRIVATE ICU::uc ICU::i18n)
+endif()
+target_include_directories(DiagonCorrectnessValidator PRIVATE
+    ${CMAKE_SOURCE_DIR}/src/core/include
+    ${CMAKE_CURRENT_SOURCE_DIR}
+)
+
 # ==================== ClickBench Benchmark ====================
 
 add_executable(ClickBenchBenchmark clickbench_benchmark.cpp)
